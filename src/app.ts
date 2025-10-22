@@ -1,5 +1,5 @@
 import express from "express";
-import { initDB } from "./src/dbconfig/db.connection.ts";
+import { initDB } from "./src/dbconfig/db.connection.js";
 
 const app = express();
 app.use(express.json());
