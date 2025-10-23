@@ -1,6 +1,6 @@
 import express from "express";
-import "./dbconfig/db.connection.js";
 import dotenv from "dotenv";
+import {connectAndSync} from "./dbconfig/db.connection.js";
 
 dotenv.config();
 const app = express();
