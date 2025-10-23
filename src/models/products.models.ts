@@ -1,10 +1,12 @@
 // src/models/product.model.ts
-import { DataTypes, Model } from "sequelize";
+import { DataTypes, Model, type Optional } from "sequelize";
 import { sequelize } from "../dbconfig/db.connection.js";
 import { User } from "./users.models.js";
 import type {ProductAttributes} from '../interfaces/products.interface.js';
 
-export class Product extends Model<ProductAttributes>
+
+type ProductCreationAttributes = Optional<ProductAttributes, "id" | "created_at">;
+export class Product extends Model<ProductAttributes, ProductCreationAttributes>
     implements ProductAttributes {
     public id!: number;
     public code!: string;

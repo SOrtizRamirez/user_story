@@ -4,22 +4,25 @@ import dotenv from "dotenv";
 dotenv.config();
 
 export const sequelize = new Sequelize(
-    process.env.DB_NAME || "user_story_db",
-    process.env.DB_USER || "sharon",
-    process.env.DB_PASSWORD,
+    process.env.DB_NAME!,
+    process.env.DB_USER!,
+    process.env.DB_PASSWORD!,
     {
-        host: process.env.DB_HOST || "localhost",
+        host: process.env.DB_HOST!,
         dialect: "postgres",
-        port: Number(process.env.DB_PORT) || 5432,
         logging: false,
     }
 );
 
-export const initDB = async () => {
+export async function connectAndSync() {
     try {
-        await sequelize.authenticate({})
-        console.log("Conectado a PostgresSQL database")
+        await sequelize.authenticate();
+        console.log("✅ Conexión establecida con PostgreSQL");
+        await sequelize.sync({ alter: true });
+        console.log("✅ Modelos sincronizados");
     } catch (error) {
-        console.log('Error al conectar')
+        console.error("❌ Error al conectar o sincronizar:", error);
     }
-};
+}
+
+}

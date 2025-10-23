@@ -1,17 +1,16 @@
-// src/models/user.model.ts
-import { DataTypes, Model } from "sequelize";
+import { DataTypes, Model, type Optional } from "sequelize";
 import { sequelize } from "../dbconfig/db.connection.js";
 import type { UserAttributes } from "../interfaces/users.interface.js";
 
+export type UserCreationAttributes = Optional<UserAttributes, "id" >;
 
-export class User extends Model<UserAttributes>
+export class User extends Model<UserAttributes, UserCreationAttributes>
     implements UserAttributes {
     public id!: number;
     public name!: string;
     public email!: string;
     public password!: string;
     public role!: string;
-    public readonly created_at!: Date;
 }
 
 User.init(
@@ -37,11 +36,7 @@ User.init(
         role: {
             type: DataTypes.STRING(50),
             defaultValue: "user",
-        },
-        created_at: {
-            type: DataTypes.DATE,
-            defaultValue: DataTypes.NOW,
-        },
+        }
     },
     {
         sequelize,

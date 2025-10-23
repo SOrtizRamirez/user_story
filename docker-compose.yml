@@ -1,0 +1,12 @@
+services:
+  user_story_backend:
+    build: .
+    container_name: user_story_backend
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    volumes:
+      - .:/usr/src/app
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
